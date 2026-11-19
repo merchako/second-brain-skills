@@ -11,7 +11,15 @@ Alex can't reliably view YouTube Shorts / Facebook Reels / similar short-form vi
 
 Trigger whenever Alex pastes one or more short-form video links (YouTube Shorts, `youtube.com/watch`, Facebook Reels, `facebook.com/share/...`, or similar) that he clearly wants to keep — often with a short label or a note about why ("ask Mario about this drill", "this explains the thing I was describing"). Don't wait for him to spell out the full process; this skill **is** the spelled-out process, for any subject matter.
 
-**This is a general capture skill.** The topic/folder is whatever the content is about — exercise videos go under `Physio Exercises`, a cooking technique might go under `Cooking`, a theology lecture under its own topic folder, etc. Infer the topic folder name from context (what note(s) the video relates to, or what Alex calls it); ask if genuinely ambiguous. Check whether a `Zettelkasten/Sources/<Topic>/` folder already exists for this subject before creating a new one.
+**This is a general capture skill.** Where the note goes depends on what kind of capture it is, not on its subject. Don't invent a new topic folder per subject; that produced one-note folders (`Theology/`, `Workplace Culture/`) that were later folded back.
+
+| Kind of capture | Note location | Video location |
+| --- | --- | --- |
+| **Perspective**: a creator's argument, viewpoint, or commentary Alex is thinking about (theology, psychology, society, workplace culture, history) | `Zettelkasten/Sources/Perspectives/<Title> (Reel\|Video).md` | `Attachments/<Title> (Reel\|Video).<ext>` |
+| **Practical, existing topic folder**: how-to/reference that fits `Physio Exercises`, `Spanish`, `Books`, etc. | `Zettelkasten/Sources/<Topic>/<Title>.md` (follow that folder's naming) | `Attachments/<Topic>/<Title>.<ext>` |
+| **Anything else** (one-off practical clip, no matching folder) | `Clippings/<Title> (Reel\|Video).md` | `Attachments/<Title> (Reel\|Video).<ext>` |
+
+Perspectives notes get a discipline tag (`theology`, `psychology`, `society`, `workplace-culture`, …) so the one folder stays filterable by subject. Create a new practical topic folder only when it would hold 3+ captures right away (backfill from `Clippings/` when creating it); otherwise use `Clippings/`. Below, `<Topic>/` paths mean "per this table" — drop the `<Topic>/` segment for flat locations.
 
 ## Why this exists, not just a bookmark
 
@@ -80,7 +88,16 @@ This works for **both** YouTube and Facebook (Facebook reels often do have speec
 
 Convert the downloaded `.vtt`/`.srt` into clean prose for the `## Transcript` section (merge overlapping/duplicate caption fragments — don't paste raw timestamped captions).
 
-**If no captions exist at all** (silent clips, non-English speech, STT genuinely unavailable): use the creator's own caption/description text (from step 3's `description` field) under `## Transcript`, explicitly noting *"No spoken-word transcript available — using the creator's on-screen caption:"* followed by a blockquote. Don't fabricate a spoken transcript. No local STT fallback tool (whisper, etc.) is installed as of 2026-10 — ask before installing one if captions-via-yt-dlp comes back empty.
+**If no captions exist at all** (silent clips, non-English speech, STT genuinely unavailable): use the creator's own caption/description text (from step 3's `description` field) under `## Transcript`, explicitly noting *"No spoken-word transcript available — using the creator's on-screen caption:"* followed by a blockquote. Don't fabricate a spoken transcript.
+
+**Local STT fallback** (preferred over the caption fallback when there's speech): `whisper-cli` (whisper.cpp, Homebrew) is installed, model at `~/.cache/whisper*/ggml-base.en.bin`:
+
+```bash
+ffmpeg -loglevel error -y -i "<video>" -ar 16000 -ac 1 "<scratch>/a.wav"
+whisper-cli -m "$(ls ~/.cache/whisper*/ggml-base.en.bin | head -1)" -f "<scratch>/a.wav" -nt -np
+```
+
+Note in the Transcript section that it was transcribed locally with whisper.cpp (base.en) and lightly cleaned. Use the creator's caption only when there's no speech.
 
 ### 6. Move files into the vault
 
@@ -113,7 +130,7 @@ author: <real creator/channel/page name from yt-dlp — see step 3>
 dateCaptured: <YYYY-MM-DD>
 tags:
   - source
-  - <topic-tag, e.g. physio-exercise>
+  - <topic/discipline tag, e.g. physio-exercise, theology>
 ---
 
 # <Improved Title>
@@ -168,5 +185,4 @@ The first (and so far only) applied domain: exercise/rehab videos tied to [[Shou
 
 ## Known gaps / open questions
 
-- No local STT fallback tool installed — if `yt-dlp` auto-captions come back empty for a video, the creator's caption/description text is used instead of a real transcript. Ask before installing something like whisper.cpp to close this gap.
 - `yt-dlp` needs periodic `brew upgrade yt-dlp` — platform extractors break often as YouTube/Facebook change their internals.
