@@ -132,13 +132,17 @@ Returns JSON with `data.path` (the created file path) and `data.id`.
 
 ---
 
+## Closing tasks and archiving
+
+The sweep moves only notes tagged `archived`. TaskNotes adds that tag about 5 minutes after a status change to `done`, but **only when the change happens inside Obsidian** (its UI or `$TASKS complete`/`archive`). A `status: done` written straight into the file, whether by an agent editor or a git pull from `vault-cowork`, is never seen by the plugin. The sweep backfills those: a closed task or hub that has no `archived` tag and hasn't been touched for an hour gets the tag, then moves. So closing by file edit works too, with up to about 70 minutes of lag. Don't add `archived` by hand unless you want it filed sooner.
+
 ## Project hubs
 
 A multi-file project gets a folder whose **hub** is a task note inside it, named after the folder: `Projects/<Name>/<Name>.md`. The vault's `Meta/Project Folder Convention.md` is the full rule; read it before touching a project folder.
 
 - **Create** a hub by writing the file from the vault's `Templates/Project Hub Template.md` (not with `tasks.py create`, which files into `TaskNotes/Tasks/`). Set `title` to exactly the folder name and keep the `task` and `project` tags. TaskNotes finds tasks by tag, so the hub still shows up in every view.
 - **Sub-tasks** stay in `TaskNotes/Tasks/`: `$TASKS create "…" --project "<Name>"`.
-- **Close** a hub with `status: done` (or archive it). TaskNotes tags it `archived`; the vault's `Scripts/archive-sweep.py` then moves the whole project folder to `Projects/Archive/<Name>/`. TaskNotes' own "move archived tasks" setting is off, so archived tasks stay put until the sweep runs (every 10 min while Obsidian is open). Never move archived files by hand.
+- **Close** a hub with `status: done` (or archive it). The vault's `Scripts/archive-sweep.py` then moves the whole project folder to `Projects/Archive/<Name>/`. TaskNotes' own "move archived tasks" setting is off, so archived tasks stay put until the sweep runs (every 10 min while Obsidian is open). Never move archived files by hand.
 - **Rename** a hub only by renaming its folder in Obsidian (Notebook Navigator renames both and rewrites links). Never `mv` a project folder or hub from the shell.
 - Don't add `project_dir` (legacy) or make a `README.md` hub.
 
