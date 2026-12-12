@@ -15,11 +15,13 @@ Trigger whenever Alex pastes one or more short-form video links (YouTube Shorts,
 
 | Kind of capture | Note location | Video location |
 | --- | --- | --- |
-| **Perspective**: a creator's argument, viewpoint, or commentary Alex is thinking about (theology, psychology, society, workplace culture, history) | `Zettelkasten/Sources/Perspectives/<Title> (Reel\|Video).md` | `Attachments/<Title> (Reel\|Video).<ext>` |
+| **Perspective**: a creator's argument, viewpoint, or commentary Alex is thinking about (theology, psychology, society, workplace culture, history) | `Clippings/<Title> (Reel\|Video).md`, tagged `perspective` | `Attachments/<Title> (Reel\|Video).<ext>` |
 | **Practical, existing topic folder**: how-to/reference that fits `Physio Exercises`, `Spanish`, `Books`, etc. | `Zettelkasten/Sources/<Topic>/<Title>.md` (follow that folder's naming) | `Attachments/<Topic>/<Title>.<ext>` |
 | **Anything else** (one-off practical clip, no matching folder) | `Clippings/<Title> (Reel\|Video).md` | `Attachments/<Title> (Reel\|Video).<ext>` |
 
-Perspectives notes get a discipline tag (`theology`, `psychology`, `society`, `workplace-culture`, …) so the one folder stays filterable by subject. Create a new practical topic folder only when it would hold 3+ captures right away (backfill from `Clippings/` when creating it); otherwise use `Clippings/`. Below, `<Topic>/` paths mean "per this table" — drop the `<Topic>/` segment for flat locations.
+Perspective captures also get a discipline tag (`theology`, `psychology`, `society`, `workplace-culture`, …). `Bases/Perspectives.base` lists everything tagged `perspective`, so the tag does the sorting, not a folder. Alex's own view stays in the same note as the capture: put what he says about it under `## My take`, in his words, and omit the section if he gave none. Write a separate `Zettelkasten/` note only when his view draws on several sources, and link it back to each capture.
+
+Create a new practical topic folder only when it would hold 3+ captures right away (backfill from `Clippings/` when creating it); otherwise use `Clippings/`. Below, `<Topic>/` paths mean "per this table" — drop the `<Topic>/` segment for flat locations.
 
 ## Why this exists, not just a bookmark
 
@@ -118,7 +120,7 @@ ls "Attachments/<Topic>/<Improved Title>.<ext>"
 
 ### 7. Write the source note
 
-Location: `Zettelkasten/Sources/<Topic>/<Improved Title>.md`. Based on `Templates/Source Note Template.md`, extended with Summary + Transcript:
+Location: per the table in [When to use](#when-to-use). Based on `Templates/Source Note Template.md`, extended with Summary + Transcript:
 
 ```markdown
 ---
@@ -131,6 +133,7 @@ dateCaptured: <YYYY-MM-DD>
 tags:
   - source
   - <topic/discipline tag, e.g. physio-exercise, theology>
+  - perspective # viewpoint captures only
 ---
 
 # <Improved Title>
@@ -138,6 +141,10 @@ tags:
 ## Why I have this
 
 - <one line: what this is and why it was kept — link to the relevant vault note(s)>
+
+## My take
+
+<Alex's view, in his words; omit the section if he gave none>
 
 ## Summary
 
